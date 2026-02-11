@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pa ti, guapa:D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app" id="app">
+    <div class="bg-hearts" aria-hidden="true"></div>
+
+    <div class="stage">
+      <div class="baseline" aria-hidden="true"></div>
+
+      <button class="heart-btn" id="heartBtn" aria-label="Corazón">
+        <svg viewBox="0 0 64 58" class="heart-svg" aria-hidden="true">
+          <path d="M32 55s-2.7-2.2-6.5-5.4C13.6 39.6 4 31.2 4 20.6 4 12.2 10.8 6 19.2 6c5 0 9.8 2.4 12.8 6.2C35 8.4 39.8 6 44.8 6 53.2 6 60 12.2 60 20.6c0 10.6-9.6 19-21.5 29C34.7 52.8 32 55 32 55z"/>
+        </svg>
+        <span class="heart-label">San Valentín</span>
+      </button>
+
+      <div class="drop-dot hidden" id="dropDot" aria-hidden="true"></div>
+
+      <canvas id="treeCanvas" class="tree-canvas"></canvas>
+
+      <section class="bottom-panel" id="bottomPanel" aria-live="polite">
+        <div class="countdown-wrap">
+          <div class="countdown-title">Cuenta regresiva para el 14 de febrero</div>
+          <div class="countdown" id="countdown">-- días --:--:--</div>
+        </div>
+      </section>
+
+      <section class="message" id="message" aria-live="polite"></section>
+
+      <section class="question" id="question" aria-live="polite">
+        <h2>¿Quieres ser mi San Valentín?</h2>
+        <div class="btn-row">
+          <button class="btn yes" id="btnYes">Sí</button>
+          <button class="btn no" id="btnNo">No</button>
+        </div>
+        <p class="hint" id="hint"></p>
+      </section>
+
+      <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+:root{
+  --bg:#f3e5db;
+  --line:rgba(0,0,0,.25);
+  --heart:#c81d3a;
+  --heart2:#ff6b8a;
+  --text:#2b2b2b;
+  --shadow:0 14px 35px rgba(0,0,0,.12);
+}
+
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow:hidden;
+}
+
+.app{height:100%;width:100%;position:relative;}
+.stage{position:relative;height:100%;width:100%;}
+
+.baseline{
+  position:absolute;
+  left:0;right:0;
+  bottom:86px;
+  height:2px;
+  background:var(--line);
+  z-index:2;
+}
+
+.bg-hearts{
+  position:absolute;
+  inset:0;
+  opacity:.10;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(200,29,58,.35) 0 12px, transparent 13px),
+    radial-gradient(circle at 75% 25%, rgba(200,29,58,.25) 0 10px, transparent 11px),
+    radial-gradient(circle at 35% 75%, rgba(200,29,58,.25) 0 11px, transparent 12px),
+    radial-gradient(circle at 80% 70%, rgba(200,29,58,.25) 0 9px, transparent 10px);
+  filter:blur(1px);
+  z-index:0;
+}
+
+.heart-btn{
+  position:absolute;
+  left:50%;
+  top:44%;
+  transform:translate(-50%,-50%);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  z-index:10;
+  padding:10px 14px;
+  border-radius:16px;
+  transition:transform .15s ease;
+  pointer-events:auto;
+}
+.heart-btn:hover{transform:translate(-50%,-50%) scale(1.03);}
+.heart-btn:active{transform:translate(-50%,-50%) scale(.98);}
+
+.heart-svg{
+  width:70px;
+  height:70px;
+  fill:var(--heart);
+  filter:drop-shadow(0 10px 18px rgba(200,29,58,.25));
+  animation:pulse 1.3s infinite ease-in-out;
+}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+
+.heart-label{
+  font-size:1.7rem;
+  font-weight:600;
+  padding-bottom:4px;
+  border-bottom:4px solid rgba(200,29,58,.7);
+}
+
+.drop-dot{
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:var(--heart);
+  border-radius:50%;
+  transform:translate(-50%,-50%) scale(0);
+  box-shadow:0 10px 18px rgba(200,29,58,.25);
+  z-index:9;
+  opacity:0;
+}
+.drop-dot.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.tree-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+}
+.confetti-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:11;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .6s ease;
+}
+.confetti-canvas.show{opacity:1;}
+
+.bottom-panel{
+  position:absolute;
+  left:0;right:0;
+  bottom:0;
+  height:86px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  padding:12px 22px;
+  z-index:6;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .6s ease;
+}
+.bottom-panel.show{opacity:1;}
+
+.countdown-wrap{
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(6px);
+  border-radius:18px;
+  padding:10px 16px;
+  box-shadow:var(--shadow);
+}
+.countdown-title{font-size:.9rem;opacity:.85;margin-bottom:2px;}
+.countdown{font-size:2rem;letter-spacing:.5px;font-weight:700;}
+
+.message{
+  position:absolute;
+  left:22px;
+  top:90px;
+  width:min(520px,86vw);
+  font-size:1.15rem;
+  line-height:1.35;
+  white-space:pre-wrap;
+  z-index:7;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+.message.show{opacity:1;transform:translateY(0);}
+
+.question{
+  position:absolute;
+  left:22px;
+  top:210px;
+  width:min(520px,86vw);
+  z-index:8;
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+  transition:opacity .6s ease, transform .6s ease;
+}
+.question.show{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.question h2{margin:0 0 10px 0;font-size:1.7rem;}
+
+.btn-row{display:flex;gap:12px;}
+.btn{
+  border:none;
+  border-radius:16px;
+  padding:10px 18px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+  transition:transform .12s ease;
+}
+.btn:active{transform:scale(.98);}
+.btn.yes{background:rgba(200,29,58,.92);color:#fff;}
+.btn.no{background:rgba(255,255,255,.75);color:#333;}
+
+.hint{margin:10px 0 0 0;opacity:.75;}
+
+.hidden{display:none !important;}
